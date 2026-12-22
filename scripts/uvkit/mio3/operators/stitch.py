@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2025 Mio (Mio3 UV 2.2.0, https://github.com/mio3io/mio3_uv)
+# Modified 2026-12-23 for mio3-uv-agent: runs without add-on registration or a UV editor (see NOTICE.md).
+from .. import host
+import bpy
+from bpy.props import BoolProperty, IntProperty
+from ..classes import Mio3UVOperator, UVIslandManager
+
+
+class UV_OT_mio3_stitch(Mio3UVOperator):
+    bl_idname = "uv.mio3_stitch"
+    bl_label = "Stitch"
+    bl_description = "Stitch Island"
+    bl_options = {"REGISTER", "UNDO"}
+
+    static_island: IntProperty(name="Static Island", default=0)
+    clear_seams: BoolProperty(name="Clear Seams", default=True)
+
+    def execute(self, context):
+        objects = self.get_selected_objects(context)
+        use_uv_select_sync = context.tool_settings.use_uv_select_sync
+
+        island_manager = UVIslandManager(objects, sync=use_uv_select_sync)
+        if not island_manager.islands:
+            return {"CANCELLED"}
+
+        stitch_count = max(1, len(island_manager.islands) - 1)
+        for _ in range(stitch_count):
+            host.uvops.stitch(
+                snap_islands=True,
+                static_island=self.static_island,
+                clear_seams=self.clear_seams,
+                mode="EDGE",
+                stored_mode="EDGE",
+            )
+
+        island_manager.update_uvmeshes(True)
+
+        return {"FINISHED"}

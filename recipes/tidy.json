@@ -1,0 +1,8 @@
+{
+ "steps": [
+  {"tool": "average_scale"},
+  {"tool": "orient_world", "select": "all", "axis": "Z"},
+  {"tool": "relax_seam"},
+  {"tool": "pack", "rotate": "CARDINAL", "margin": 0.005}
+ ]
+}

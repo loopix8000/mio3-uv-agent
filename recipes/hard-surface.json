@@ -1,0 +1,10 @@
+{
+ "steps": [
+  {"tool": "mark_seam", "sharp": 40, "note": "every edge sharper than 40 degrees"},
+  {"tool": "open_tubes", "note": "pipes and rings get the one extra cut they need, at the back"},
+  {"tool": "blender_unwrap", "method": "ANGLE_BASED"},
+  {"tool": "average_scale"},
+  {"tool": "orient", "select": "all", "note": "edges level and upright, which keeps lines crisp in the pixels"},
+  {"tool": "pack", "rotate": "CARDINAL", "margin": 0.004}
+ ]
+}

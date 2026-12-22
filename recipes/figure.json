@@ -1,0 +1,24 @@
+{
+ "steps": [
+  {"tool": "mark_seam", "path": [[0, -0.05, 1.53], [0.06, 0.01, 1.53], [0, 0.06, 1.53]], "mirror": true, "note": "neck. The front and back points are on the mirror plane, so half a loop is enough"},
+  {"tool": "mark_seam", "ring": [0.2, 0.01, 1.47], "axis": "X", "mirror": true, "note": "shoulder"},
+  {"tool": "mark_seam", "ring": [0.65, 0.0, 1.43], "axis": "X", "mirror": true, "note": "wrist"},
+  {"tool": "mark_seam", "ring": [0.18, 0.0, 0.8], "axis": "Z", "mirror": true, "note": "top of the leg"},
+  {"tool": "mark_seam", "ring": [0.16, 0.03, 0.1], "axis": "Z", "mirror": true, "note": "ankle"},
+  {"tool": "mark_seam", "path": [[0.2, 0.01, 1.36], [0.63, 0.005, 1.37]], "mirror": true, "note": "under the arm"},
+  {"tool": "mark_seam", "path": [[0.06, 0.0, 0.79], [0.095, 0.03, 0.12]], "mirror": true, "note": "inside of the leg"},
+  {"tool": "mark_seam", "path": [[0.06, 0.01, 1.52], [0.19, 0.01, 1.47]], "mirror": true, "note": "top of the shoulder"},
+  {"tool": "mark_seam", "path": [[0.023, 0.0, 0.769], [0, 0.0, 0.796]], "mirror": true, "note": "between the legs"},
+  {"tool": "mark_seam", "path": [[0, 0.06, 1.53], [0, 0.1, 1.0], [0, 0.0, 0.796]], "note": "down the back: front and back stay one piece at the flank"},
+  {"tool": "mark_seam", "path": [[0, 0.06, 1.54], [0, 0.09, 1.66], [0, 0.0, 1.8]], "note": "back of the head: a dart up to the crown"},
+  {"tool": "mark_seam", "path": [[0.66, 0.0, 1.43], [0.83, 0.0, 1.39], [0.655, 0.0, 1.37]], "mirror": true, "note": "around the hand: palm and back"},
+  {"tool": "mark_seam", "path": [[0.16, 0.03, 0.1], [0.135, -0.16, 0.02], [0.095, 0.03, 0.1]], "mirror": true, "note": "around the foot: top and sole"},
+  {"tool": "blender_unwrap"},
+  {"tool": "average_scale"},
+  {"tool": "orient_world", "select": "all", "axis": "Z", "note": "upright, as on the model"},
+  {"tool": "orient_world", "select": {"match": {"z": [1.38, 1.45], "side": "+X"}}, "axis": "X", "note": "arms and hands run along X"},
+  {"tool": "orient_world", "select": {"match": {"z": [1.38, 1.45], "side": "-X"}}, "axis": "X"},
+  {"tool": "relax_seam", "note": "least stretch, and both banks of the arm and leg cuts end level. After turning: a later turn would tilt them again"},
+  {"tool": "pack_mirror"}
+ ]
+}
