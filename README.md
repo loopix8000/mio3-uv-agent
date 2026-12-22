@@ -4,10 +4,6 @@
 
 The UV tools of the [Mio3 UV](https://github.com/mio3io/mio3_uv) add-on, usable by an AI agent or a script. No add-on to install, no Blender window, no Python packages.
 
-![A mannequin from bare mesh to a finished, mirrored UV sheet](docs/figure.png)
-
-<sub>The example recipe on a plain mannequin: seams, unwrap, level sleeves and legs, exact left/right mirror. Colours and numbers match between the sheet and the model; red lines are seams.</sub>
-
 ## What it does
 
 - **41 tools from Mio3 UV 2.2.0**: unwrap in place, straighten, gridify, orient to the world, sort, body parts, symmetrize, stack, align seams, texel density and more.
