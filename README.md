@@ -14,15 +14,29 @@ The UV tools of the [Mio3 UV](https://github.com/mio3io/mio3_uv) add-on, usable 
 
 You need [Blender](https://www.blender.org/) 5.0 or later (tested on 5.3.1, Windows) and Python 3.9 or later.
 
-**As a skill for Claude Code**
+### Claude Code
 
 ```sh
-git clone https://github.com/loopix8000/mio3-uv-agent.git ~/.claude/skills/mio3-uv-agent
+git clone https://github.com/loopix8000/mio3-uv-agent.git "$HOME/.claude/skills/mio3-uv-agent"
 ```
 
-Then ask for what you need: *"Unwrap body.blend for a 4096 texture, symmetric, seams on the inside of the legs."* For Codex, clone into `~/.codex/skills/mio3-uv-agent`.
+### Codex
 
-**From the command line**
+```sh
+git clone https://github.com/loopix8000/mio3-uv-agent.git "$HOME/.agents/skills/mio3-uv-agent"
+```
+
+For one project only, clone into `.agents/skills/mio3-uv-agent` inside that project. Codex finds new skills by itself; restart it if this one does not show up. Codex can also install it for you:
+
+```text
+$skill-installer Install loopix8000/mio3-uv-agent from GitHub with path "." and name "mio3-uv-agent".
+```
+
+### Use and update
+
+The commands work in PowerShell, bash and zsh. Then ask for what you need: *"Unwrap body.blend for a 4096 texture, symmetric, seams on the inside of the legs."* In Codex, `$mio3-uv-agent` in the prompt picks the skill by name. To update a clone, run `git pull` in its folder.
+
+### From the command line
 
 ```sh
 python scripts/uv.py model.blend --islands --check --preview look.png
@@ -31,7 +45,7 @@ python scripts/uv.py model.blend --recipe recipes/tidy.json --save model_uv.blen
 
 `.blend`, `.fbx`, `.obj`, `.glb`, `.ply` and `.stl` can be read. The input file is never overwritten unless you add `--in-place`. If Blender is not found, set `BLENDER_BIN`.
 
-**Try the example**
+### Try the example
 
 ```sh
 blender -b --factory-startup --python examples/figure.py -- figure.blend

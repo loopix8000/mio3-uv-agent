@@ -14,15 +14,29 @@
 
 [Blender](https://www.blender.org/) 5.0 이상(5.3.1, Windows에서 시험)과 Python 3.9 이상이 필요합니다.
 
-**Claude Code 스킬로 쓰기**
+### Claude Code
 
 ```sh
-git clone https://github.com/loopix8000/mio3-uv-agent.git ~/.claude/skills/mio3-uv-agent
+git clone https://github.com/loopix8000/mio3-uv-agent.git "$HOME/.claude/skills/mio3-uv-agent"
 ```
 
-그다음 원하는 것을 말하면 됩니다. *"body.blend UV 펴줘. 4096 텍스처, 좌우 대칭, 이음선은 다리 안쪽으로."* Codex에서는 `~/.codex/skills/mio3-uv-agent`에 받습니다.
+### Codex
 
-**명령줄에서 쓰기**
+```sh
+git clone https://github.com/loopix8000/mio3-uv-agent.git "$HOME/.agents/skills/mio3-uv-agent"
+```
+
+한 프로젝트에서만 쓰려면 그 프로젝트 안의 `.agents/skills/mio3-uv-agent`에 받으세요. Codex는 새 스킬을 자동으로 찾습니다. 목록에 보이지 않으면 Codex를 다시 시작하세요. Codex에게 설치를 맡길 수도 있습니다.
+
+```text
+$skill-installer GitHub의 loopix8000/mio3-uv-agent를 path "."과 name "mio3-uv-agent"로 설치해 줘.
+```
+
+### 사용과 업데이트
+
+위 명령은 PowerShell, bash, zsh에서 모두 쓸 수 있습니다. 설치한 뒤에는 원하는 것을 말하면 됩니다. *"body.blend UV 펴줘. 4096 텍스처, 좌우 대칭, 이음선은 다리 안쪽으로."* Codex에서는 `$mio3-uv-agent`를 적어 스킬을 직접 지정할 수도 있습니다. `git clone`으로 받았다면 그 폴더에서 `git pull`로 업데이트합니다.
+
+### 명령줄에서 쓰기
 
 ```sh
 python scripts/uv.py model.blend --islands --check --preview look.png
@@ -31,7 +45,7 @@ python scripts/uv.py model.blend --recipe recipes/tidy.json --save model_uv.blen
 
 `.blend`, `.fbx`, `.obj`, `.glb`, `.ply`, `.stl`을 읽습니다. `--in-place`를 붙이지 않으면 원본 파일을 덮어쓰지 않습니다. Blender를 찾지 못하면 `BLENDER_BIN`에 경로를 지정하세요.
 
-**예제 돌려 보기**
+### 예제 돌려 보기
 
 ```sh
 blender -b --factory-startup --python examples/figure.py -- figure.blend
