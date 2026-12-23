@@ -54,17 +54,17 @@ python scripts/uv.py figure.blend --recipe recipes/figure.json --check --preview
 
 ## What it changes
 
-The same body from the same seams, no UVs at the start, laid out three times by this repository alone.
+The same body from the same seams, no UVs at the start, laid out twice by this repository alone.
 
 ![UV sheets and a leg with stripes: Blender only and with the skill](docs/with-and-without.png)
 
-| 4096 texture | Blender only | Turned upright | With the skill |
-|---|---:|---:|---:|
-| Seam offset, leg (mean / max) | 213 / 369 px | 8 / 45 px | **0 px** |
-| Seam offset, arm (mean / max) | 10 / 20 px | 2 / 6 px | **0 px** |
-| Overlapping pixels | 40 | 88 | **0** |
-| Exact mirror image, fingers and toes in order | no | yes | yes |
-| Angle stretch (1.000 is none) | 1.024 | 1.024 | 1.057 |
+| 4096 texture | Blender only | With the skill |
+|---|---:|---:|
+| Seam offset, leg (mean / max) | 213 / 369 px | **0 px** |
+| Seam offset, arm (mean / max) | 10 / 20 px | **0 px** |
+| Overlapping pixels | 40 | **0** |
+| Exact mirror image, fingers and toes in order | no | yes |
+| Angle stretch (1.000 is none) | 1.024 | 1.057 |
 
 *Seam offset* is how far apart the two sides of the cut sit in the texture, as the island lies on the sheet. Most of it is tilt, so turning (Mio3 UV's Orient World) does most of the work. `relax_seam`, written for this project, removes the rest and the overlaps. It costs a little angle stretch and evens out the pixel density in return.
 
@@ -74,12 +74,12 @@ The body is not part of this repository. To repeat the measurement on the manneq
 python examples/stages.py figure.blend recipes/figure.json
 ```
 
-| Mannequin, 4096 | Blender only | Turned upright | Whole recipe |
-|---|---:|---:|---:|
-| Seam offset, leg (mean / max) | 143 / 212 px | 1.6 / 5.2 px | **0 px** |
-| Seam offset, back (mean / max) | 333 / 479 px | 34 / 231 px | **0 px** |
-| Pixel density, 5% to 95% of the surface | 82 to 117% | 82 to 117% | 90 to 109% |
-| Angle stretch | 1.034 | 1.034 | 1.054 |
+| Mannequin, 4096 | Blender only | Whole recipe |
+|---|---:|---:|
+| Seam offset, leg (mean / max) | 143 / 212 px | **0 px** |
+| Seam offset, back (mean / max) | 333 / 479 px | **0 px** |
+| Pixel density, 5% to 95% of the surface | 82 to 117% | 90 to 109% |
+| Angle stretch | 1.034 | 1.054 |
 
 ## Same result as the add-on
 
