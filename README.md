@@ -56,7 +56,7 @@ python scripts/uv.py figure.blend --recipe recipes/figure.json --check --preview
 
 The same body from the same seams, no UVs at the start, laid out three times by this repository alone.
 
-![UV sheets and a leg with stripes: Blender only, turned upright, whole skill](docs/with-and-without.png)
+![UV sheets and a leg with stripes: Blender only and the whole skill](docs/with-and-without.png)
 
 | 4096 texture | Blender only | Turned upright | Whole skill |
 |---|---:|---:|---:|
