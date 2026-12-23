@@ -56,7 +56,7 @@ python scripts/uv.py figure.blend --recipe recipes/figure.json --check --preview
 
 UV 없이 이음선만 있는 같은 몸을, 이 저장소의 도구만으로 두 번 폈습니다.
 
-![UV 시트와 줄무늬를 입힌 다리: Blender만 쓴 것과 스킬을 사용한 것](docs/with-and-without.png)
+![UV 시트와 줄무늬를 입힌 다리: Blender만 쓴 것과 스킬을 사용한 것](docs/blender-vs-skill.png)
 
 | 4096 텍스처 기준 | Blender만 | 스킬 사용 |
 |---|---:|---:|
